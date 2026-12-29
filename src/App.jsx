@@ -3,7 +3,6 @@ import Player from './components/Player'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
   const [players, setPlayers] = useState([])
 
   function handleAddPlayer(event) {
@@ -14,6 +13,12 @@ function App() {
       event.target.reset()
     }
   }
+
+  function removePlayer(indexToRemove) {
+    setPlayers(current =>
+      current.filter((_, index) => index !== indexToRemove)
+    );
+  }
   
   return (
     <>
@@ -21,8 +26,6 @@ function App() {
         <h1>Game Night!</h1>
         <p>Have fun playing games!</p>
       </section>
-      
-      <div className="ticks"></div>
 
       <section id="next-steps">
         <div id="player-add">
@@ -34,14 +37,15 @@ function App() {
           </form>
           <div className="player-list">
             {players.map((player, index) => (
-              <Player key={index} name={player.name} score={player.score} />
+              <div key={player.id ?? index}>
+                <Player name={player.name} score={player.score} />
+                <button onClick={() => removePlayer(index)}>Entfernen</button>
+              </div>
             ))}
           </div>
         </div>
         
       </section>
-
-      <div className="ticks"></div>
       <section id="spacer"></section>
     </>
   )
